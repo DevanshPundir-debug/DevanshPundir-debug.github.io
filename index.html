@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devansh Pundir — Java Backend Developer</title>
+<meta name="description" content="Java backend developer. REST APIs, JDBC, Spring Boot, Docker. Final-year CSE student building systems from the protocol up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1620;
+    --surface:#151F2C;
+    --surface-2:#1B2735;
+    --line:#26364a;
+    --text:#E6ECF3;
+    --muted:#8399AF;
+    --amber:#E3A24A;
+    --amber-dim:#8a6428;
+    --green:#5EB78C;
+    --violet:#9A8CD8;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,22,32,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+    letter-spacing:.02em;
+  }
+  .brand b{color:var(--text);font-weight:500;}
+  .topnav{display:flex;gap:22px;}
+  .topnav a{
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;
+    transition:color .18s,border-color .18s;
+  }
+  .topnav a:hover,.topnav a:focus-visible{color:var(--amber);border-bottom-color:var(--amber);}
+  @media(max-width:720px){.topnav{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 64px;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--amber);margin:0 0 18px;
+  }
+  .hero h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(2.4rem,6vw,3.9rem);
+    line-height:1.04;letter-spacing:-.025em;margin:0 0 20px;
+  }
+  .hero h1 br{display:inline;}
+  @media(max-width:700px){ .hero h1 br{display:none;} }
+  .hero .lede{
+    font-size:clamp(1rem,2.2vw,1.16rem);color:var(--muted);
+    max-width:60ch;margin:0 0 34px;
+  }
+  .hero .lede strong{color:var(--text);font-weight:500;}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:13px;text-decoration:none;
+    padding:11px 18px;border-radius:2px;border:1px solid var(--line);
+    color:var(--text);transition:border-color .18s,color .18s,background .18s;
+  }
+  .btn:hover,.btn:focus-visible{border-color:var(--amber);color:var(--amber);}
+  .btn.primary{background:var(--amber);color:#121A24;border-color:var(--amber);font-weight:500;}
+  .btn.primary:hover,.btn.primary:focus-visible{background:#EFB668;color:#121A24;}
+
+  /* ---------- exchange panel ---------- */
+  .exchange{
+    margin-top:52px;border:1px solid var(--line);border-radius:3px;
+    background:var(--surface);overflow:hidden;
+    font-family:var(--mono);font-size:13px;line-height:1.75;
+  }
+  .ex-head{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 16px;border-bottom:1px solid var(--line);
+    background:var(--surface-2);color:var(--muted);font-size:12px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--amber-dim);}
+  .ex-body{padding:18px 16px;overflow-x:auto;}
+  .ex-body pre{margin:0;white-space:pre;}
+  .req{color:var(--muted);}
+  .req .verb{color:var(--amber);font-weight:500;}
+  .status{color:var(--green);}
+  .k{color:var(--violet);}
+  .s{color:var(--text);}
+  .n{color:var(--amber);}
+  .divider-note{
+    padding:9px 16px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:11.5px;background:var(--surface-2);
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;border-top:1px solid var(--line);}
+  .sec-label{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 8px;
+  }
+  h2{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;
+    margin:0 0 28px;
+  }
+  h3{font-family:var(--display);font-weight:500;font-size:1.12rem;margin:0;letter-spacing:-.01em;}
+  p{margin:0 0 16px;}
+  .prose{max-width:66ch;color:var(--muted);}
+  .prose strong{color:var(--text);font-weight:500;}
+
+  /* ---------- projects as endpoints ---------- */
+  .endpoint{
+    border:1px solid var(--line);border-radius:3px;
+    background:var(--surface);margin-bottom:18px;overflow:hidden;
+  }
+  .ep-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+    padding:14px 18px;border-bottom:1px solid var(--line);
+    background:var(--surface-2);
+  }
+  .method{
+    font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;
+    padding:3px 8px;border-radius:2px;
+    background:rgba(94,183,140,.13);color:var(--green);
+    border:1px solid rgba(94,183,140,.3);
+  }
+  .method.wip{background:rgba(227,162,74,.13);color:var(--amber);border-color:rgba(227,162,74,.32);}
+  .path{font-family:var(--mono);font-size:13px;color:var(--text);}
+  .ep-body{padding:20px 18px;}
+  .ep-body > h3{margin-bottom:10px;}
+  .ep-body p{color:var(--muted);margin-bottom:14px;}
+  .ep-body ul{margin:0 0 16px;padding-left:18px;color:var(--muted);}
+  .ep-body li{margin-bottom:7px;}
+  .ep-body li strong{color:var(--text);font-weight:500;}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;color:var(--muted);
+    border:1px solid var(--line);border-radius:2px;padding:3px 9px;
+  }
+  .ep-link{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--mono);font-size:12.5px;color:var(--amber);
+    text-decoration:none;margin-top:16px;
+    border-bottom:1px solid transparent;transition:border-color .18s;
+  }
+  .ep-link:hover,.ep-link:focus-visible{border-bottom-color:var(--amber);}
+  .ep-note{
+    font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px;
+  }
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .skill-row{
+    display:grid;grid-template-columns:190px 1fr;gap:20px;
+    background:var(--surface);padding:15px 18px;
+  }
+  .skill-row dt{font-family:var(--mono);font-size:12.5px;color:var(--amber);}
+  .skill-row dd{margin:0;color:var(--muted);font-size:14.5px;}
+  @media(max-width:640px){
+    .skill-row{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* ---------- education ---------- */
+  .edu{border-left:2px solid var(--line);padding-left:20px;}
+  .edu-item{margin-bottom:22px;}
+  .edu-item:last-child{margin-bottom:0;}
+  .edu-item .yr{font-family:var(--mono);font-size:12px;color:var(--amber);}
+  .edu-item .deg{font-weight:500;margin:3px 0 2px;}
+  .edu-item .school{color:var(--muted);font-size:14.5px;}
+
+  /* ---------- certifications ---------- */
+  .certs{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .cert{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:14px;background:var(--surface);padding:16px 18px;}
+  .cert-main{display:flex;flex-direction:column;gap:2px;}
+  .cert-name{font-weight:500;font-size:15px;}
+  .cert-issuer{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .cert-link{font-family:var(--mono);font-size:12.5px;color:var(--amber);
+    text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s;white-space:nowrap;}
+  a.cert-link:hover,a.cert-link:focus-visible{border-bottom-color:var(--amber);}
+  .muted-link{color:var(--muted);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+
+  footer{
+    border-top:1px solid var(--line);padding:26px 0 40px;
+    font-family:var(--mono);font-size:12px;color:var(--muted);
+  }
+
+  /* ---------- motion ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><b>devansh pundir</b> &nbsp;/&nbsp; java backend</div>
+    <nav class="topnav">
+      <a href="#about" data-scroll="about">about</a>
+      <a href="#work" data-scroll="work">work</a>
+      <a href="#stack" data-scroll="stack">stack</a>
+      <a href="#certifications" data-scroll="certifications">certs</a>
+      <a href="#contact" data-scroll="contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Delhi&#8209;NCR, India</p>
+    <h1>I build backend<br> systems from the<br> protocol up.</h1>
+    <p class="lede">
+      Final-year CSE student, graduating 2027. I work mostly in <strong>Java</strong> —
+      REST APIs, authentication, databases. My main project runs on an HTTP server
+      I wrote myself, because I wanted to know what the framework was doing for me.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#work" data-scroll="work">See the work</a>
+      <a class="btn" href="https://github.com/DevanshPundir-debug" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/devansh-pundir-546a8421a" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="exchange">
+      <div class="ex-head"><span class="dot"></span> live exchange</div>
+      <div class="ex-body">
+<pre class="req"><span class="verb">GET</span> /devansh HTTP/1.1
+Host: portfolio.dev
+Accept: application/json</pre>
+<pre style="margin-top:14px;">
+<span class="status">HTTP/1.1 200 OK</span>
+<span class="req">Content-Type: application/json</span>
+
+{
+  <span class="k">"role"</span>: <span class="s">"Java Backend Developer"</span>,
+  <span class="k">"graduating"</span>: <span class="n">2027</span>,
+  <span class="k">"writes"</span>: [<span class="s">"Java"</span>, <span class="s">"SQL"</span>, <span class="s">"Python"</span>],
+  <span class="k">"builds"</span>: [<span class="s">"REST APIs"</span>, <span class="s">"auth layers"</span>, <span class="s">"data pipelines"</span>],
+  <span class="k">"currently"</span>: <span class="s">"a log analytics pipeline with anomaly detection"</span>,
+  <span class="k">"open_to"</span>: <span class="s">"backend / SDE roles"</span>
+}</pre>
+      </div>
+      <div class="divider-note">served by a hand-rolled HTTP server — see EmployeeJDBC below</div>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <p class="sec-label">About</p>
+    <h2>What I actually do</h2>
+    <div class="prose">
+      <p>
+        Most of what I know came from building things end to end rather than from tutorials.
+        The clearest example is my employee management API: I wrote it in <strong>core Java on
+        the built-in HTTP server</strong> — no Spring, no framework — specifically so I'd have to
+        handle routing, request parsing and response codes myself instead of letting annotations
+        do it.
+      </p>
+      <p>
+        That constraint taught me more than the project itself. HTTP semantics, status code
+        choices, where auth actually sits in a request lifecycle — none of it is abstract now.
+        The same API later grew an <strong>authorization layer</strong>, a
+        <strong>locally hosted LLM through Ollama</strong>, and a <strong>Docker setup</strong>
+        that brings the whole stack up in one command.
+      </p>
+      <p>
+        Right now I'm working on a log analytics pipeline over public cluster trace data —
+        parsing and cleaning raw logs, designing indexes so aggregations stay fast at scale,
+        and detecting anomalies in the resulting metrics.
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="reveal">
+    <p class="sec-label">Work</p>
+    <h2>Projects</h2>
+
+    <article class="endpoint">
+      <div class="ep-head">
+        <span class="method">SHIPPED</span>
+        <span class="path">/projects/employee-jdbc</span>
+      </div>
+      <div class="ep-body">
+        <h3>Employee Management REST API</h3>
+        <p>
+          A full CRUD API for employee records, built from scratch on Java's built-in HTTP
+          server. The point was to skip the framework and understand the layer underneath it.
+        </p>
+        <ul>
+          <li><strong>Hand-written HTTP layer</strong> — routing, request parsing and response
+              handling implemented directly, no Spring involved.</li>
+          <li><strong>Basic Authentication</strong> gating protected endpoints, plus a
+              <strong>role-based authorization</strong> layer so different roles get different
+              levels of access to the same resource.</li>
+          <li><strong>Two AI modes through Ollama.</strong> In manual mode the model generates a
+              SQL query that the user reviews and runs themselves via Postman. In automatic mode
+              it interprets the request in plain language and performs the database operation
+              directly — keeping a human in the loop for anything destructive.</li>
+          <li><strong>JDBC with prepared statements</strong> throughout, so user input is always
+              parameterised and never concatenated into a query.</li>
+          <li><strong>Dockerised</strong> alongside its MySQL dependency — the whole stack comes
+              up with one command.</li>
+          <li><strong>Tested via Postman collections</strong> covering authenticated,
+              unauthenticated and unauthorized cases on every endpoint.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">JDBC</span><span class="chip">MySQL</span>
+          <span class="chip">Ollama</span><span class="chip">Docker</span><span class="chip">Postman</span>
+        </div>
+        <a class="ep-link" href="https://github.com/DevanshPundir-debug/EmployeeJDBC" target="_blank" rel="noopener">Read the code &rarr;</a>
+      </div>
+    </article>
+
+    <article class="endpoint">
+      <div class="ep-head">
+        <span class="method wip">IN PROGRESS</span>
+        <span class="path">/projects/log-analytics</span>
+      </div>
+      <div class="ep-body">
+        <h3>Log Analytics &amp; Anomaly Detection Pipeline</h3>
+        <p>
+          An ingestion and analysis pipeline over public Alibaba cluster traces and LogHub
+          datasets — the kind of messy, high-volume operational data that breaks naive queries.
+        </p>
+        <ul>
+          <li>Parsing, cleaning and normalising raw log data before it's persisted.</li>
+          <li>Schema and index design so aggregation queries stay fast as the dataset grows
+              into millions of rows.</li>
+          <li>REST APIs for querying and aggregation, with anomaly detection over the resulting
+              metrics to flag irregular system behaviour.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span>
+          <span class="chip">MySQL</span><span class="chip">REST APIs</span>
+        </div>
+        <p class="ep-note">Repository going public once the ingestion layer is stable.</p>
+      </div>
+    </article>
+
+    <article class="endpoint">
+      <div class="ep-head">
+        <span class="method">SHIPPED</span>
+        <span class="path">/projects/analytics-dashboard</span>
+      </div>
+      <div class="ep-body">
+        <h3>Data Ingestion &amp; Analytics Dashboard</h3>
+        <p>
+          Backend for a self-service BI platform — users configure their own dashboards on top
+          of ingested data instead of asking someone to build a report.
+        </p>
+        <ul>
+          <li>Ingests from multiple sources and exposes the result through REST APIs for
+              dashboard consumption.</li>
+          <li>SQL for aggregation and filtering over large datasets, with endpoints that let
+              users define their own views and reports.</li>
+          <li>Split into controller, service and repository layers to keep data access isolated
+              and testable.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span>
+          <span class="chip">MySQL</span><span class="chip">REST APIs</span>
+        </div>
+        <a class="ep-link" href="https://github.com/DevanshPundir-debug/Data-Ingestion-And-Analytics-Dashboard" target="_blank" rel="noopener">Read the code &rarr;</a>
+      </div>
+    </article>
+
+    <article class="endpoint">
+      <div class="ep-head">
+        <span class="method">SHIPPED</span>
+        <span class="path">/projects/smart-agriculture</span>
+      </div>
+      <div class="ep-body">
+        <h3>Smart Agriculture Monitoring Dashboard</h3>
+        <p>
+          A real-time dashboard that takes soil and weather sensor readings and turns them into
+          live updating views — telemetry in, decisions out.
+        </p>
+        <ul>
+          <li>Rule-based automation triggers that fire on incoming sensor values.</li>
+          <li>Multi-language support, so the tool is usable by farmers who don't read English.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">REST APIs</span>
+        </div>
+        <a class="ep-link" href="https://github.com/DevanshPundir-debug/smartagri-dashboard-hub-main" target="_blank" rel="noopener">Read the code &rarr;</a>
+      </div>
+    </article>
+
+    <article class="endpoint">
+      <div class="ep-head">
+        <span class="method">SHIPPED</span>
+        <span class="path">/projects/wise-choice</span>
+      </div>
+      <div class="ep-body">
+        <h3>Wise Choice — Real Money Gaming Platform</h3>
+        <p>
+          Core game logic and REST APIs in Java, with supporting Node.js services and a Flutter
+          client. It reached production and onboarded 200+ real users.
+        </p>
+        <ul>
+          <li>Real traffic meant handling concurrent requests and keeping transaction data
+              consistent under actual load — the first time correctness mattered outside a
+              test file.</li>
+        </ul>
+        <div class="stack">
+          <span class="chip">Java</span><span class="chip">Node.js</span><span class="chip">Flutter</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="stack" class="reveal">
+    <p class="sec-label">Stack</p>
+    <h2>What I work with</h2>
+    <dl class="skills">
+      <div class="skill-row"><dt>Languages</dt><dd>Java (primary), C, C++, Python, SQL</dd></div>
+      <div class="skill-row"><dt>Core Java</dt><dd>JDBC, Servlets, custom HTTP server, Collections, exception handling</dd></div>
+      <div class="skill-row"><dt>Backend</dt><dd>Spring Boot, REST API design, JPA / Hibernate</dd></div>
+      <div class="skill-row"><dt>Security</dt><dd>Basic Authentication, role-based authorization, prepared statements, session handling</dd></div>
+      <div class="skill-row"><dt>Databases</dt><dd>MySQL, schema design, joins &amp; aggregations, indexing, query optimization</dd></div>
+      <div class="skill-row"><dt>Tools</dt><dd>Git &amp; GitHub, Docker, Postman, Maven, Grafana, IntelliJ IDEA</dd></div>
+      <div class="skill-row"><dt>Other</dt><dd>Ollama / local LLM integration, Google Cloud Platform (basic), Linux</dd></div>
+      <div class="skill-row"><dt>Core CS</dt><dd>Data structures &amp; algorithms, OOP, DBMS, operating systems, computer networks</dd></div>
+    </dl>
+  </section>
+
+  <section id="education" class="reveal">
+    <p class="sec-label">Education</p>
+    <h2>Background</h2>
+    <div class="edu">
+      <div class="edu-item">
+        <div class="yr">Aug 2023 &ndash; June 2027</div>
+        <div class="deg">B.Tech, Computer Science &amp; Engineering</div>
+        <div class="school">ABES Institute of Technology, Ghaziabad</div>
+      </div>
+      <div class="edu-item">
+        <div class="yr">Until 2023</div>
+        <div class="deg">Schooling</div>
+        <div class="school">Delhi Public School, Meerut</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <p class="sec-label">Certifications</p>
+    <h2>Verified coursework</h2>
+    <ul class="certs">
+      <li class="cert">
+        <div class="cert-main">
+          <span class="cert-name">Docker Essentials: A Developer Introduction</span>
+          <span class="cert-issuer">IBM &mdash; Cognitive Class</span>
+        </div>
+        <a class="cert-link" href="https://courses.cognitiveclass.ai/certificates/f8b7085004e643fd983b8a57e3874868" target="_blank" rel="noopener">Verify &rarr;</a>
+      </li>
+      <li class="cert">
+        <div class="cert-main">
+          <span class="cert-name">Network Fundamentals</span>
+          <span class="cert-issuer">Infosys Springboard &mdash; March 2026</span>
+        </div>
+        <span class="cert-link muted-link">QR-verified credential</span>
+      </li>
+      <li class="cert">
+        <div class="cert-main">
+          <span class="cert-name">Data Analytics Job Simulation</span>
+          <span class="cert-issuer">Deloitte &mdash; via Forage</span>
+        </div>
+        <a class="cert-link" href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6941bf3249fe35d39a8dd5d9_1765922252129_completion_certificate.pdf" target="_blank" rel="noopener">Verify &rarr;</a>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="reveal">
+    <p class="sec-label">Contact</p>
+    <h2>Open to backend and SDE roles</h2>
+    <div class="prose">
+      <p>
+        I'm looking for a team where I can work on real systems and learn from engineers who've
+        built at scale. If that sounds like yours, I'd like to hear about it.
+      </p>
+    </div>
+    <div class="contact-grid">
+      <a class="btn primary" href="mailto:devanshpundir7187@gmail.com">devanshpundir7187@gmail.com</a>
+      <a class="btn" href="tel:+919548546596">+91 95485 46596</a>
+      <a class="btn" href="https://github.com/DevanshPundir-debug" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/devansh-pundir-546a8421a" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    Devansh Pundir &mdash; Delhi&#8209;NCR, India
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var target = document.getElementById(a.getAttribute('data-scroll'));
+      if (!target) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 56;
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
